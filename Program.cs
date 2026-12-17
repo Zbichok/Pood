@@ -54,16 +54,16 @@ namespace Tooted
                 db.Kasutajad.Add(new Kasutaja
                 {
                     Nimi = "Admin",
-                    Email = "admin@admin.ee",
-                    ParoolHash = PasswordHelper.Hash("admin123"),
+                    Email = "admin@krutoj.ee",
+                    ParoolHash = PasswordHelper.Hash("123456"),
                     Roll = "admin"
                 });
 
                 db.Kasutajad.Add(new Kasutaja
                 {
                     Nimi = "Kasutaja",
-                    Email = "kasutaja@kasutaja.ee",
-                    ParoolHash = PasswordHelper.Hash("kasutaja123"),
+                    Email = "kasutaja@krutoj.ee",
+                    ParoolHash = PasswordHelper.Hash("123456"),
                     Roll = "kasutaja"
                 });
 

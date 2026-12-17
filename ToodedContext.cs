@@ -10,9 +10,9 @@ namespace Tooted
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            // SQLite: andmebaas on üks fail kasutaja kaustas, eraldi serverit pole vaja
-            Directory.CreateDirectory(Kaustad.Juur);
-            optionsBuilder.UseSqlite($"Data Source={Path.Combine(Kaustad.Juur, "tooded.db")}");
+            // SQL Server LocalDB vastavalt ülesande juhendile
+            optionsBuilder.UseSqlServer(
+                @"Server=(localdb)\MSSQLLocalDB;Database=Tooded_DB;Trusted_Connection=True;TrustServerCertificate=True;");
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -22,7 +22,7 @@ namespace Tooted
             modelBuilder.Entity<Kasutaja>().ToTable("Kasutajad");
             modelBuilder.Entity<Toode>().Property(t => t.Hind).HasPrecision(10, 2);
 
-            // Sama e-postiga kahte kasutajat ei saa olla (450 = SQL Serveri indeksi pikkuse piir, SQLite'is pole vaja, aga ei sega)
+            // Sama e-postiga kahte kasutajat ei saa olla
             modelBuilder.Entity<Kasutaja>().Property(k => k.Email).HasMaxLength(450);
             modelBuilder.Entity<Kasutaja>().HasIndex(k => k.Email).IsUnique();
         }
